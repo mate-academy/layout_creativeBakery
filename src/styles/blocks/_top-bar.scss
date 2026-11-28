@@ -1,0 +1,56 @@
+.top-bar {
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0) rotate(0);
+    }
+    20% {
+      transform: translateX(-3px) rotate(-4deg);
+    }
+    40% {
+      transform: translateX(3px) rotate(4deg);
+    }
+    60% {
+      transform: translateX(-2px) rotate(-2deg);
+    }
+    80% {
+      transform: translateX(2px) rotate(2deg);
+    }
+  }
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 64px;
+
+  padding-block: 16px;
+  padding-inline: 16px;
+
+  @include on-desktop {
+    height: 88px;
+    padding-block: 28px;
+    padding-inline: 32px;
+  }
+
+  &__logo-img {
+    height: 32px;
+    &:hover {
+      animation: shake 0.5s ease-in-out;
+    }
+  }
+
+  &__icons {
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-desktop {
+      display: block;
+    }
+  }
+}
