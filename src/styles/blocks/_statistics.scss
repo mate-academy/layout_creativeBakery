@@ -1,0 +1,27 @@
+.statistics {
+  @include page-grid;
+
+  row-gap: 48px;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    grid-column: 1 / -1;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+
+    @include on-desktop {
+      grid-column: span 2;
+    }
+  }
+
+  &__value {
+    @extend %big-text;
+
+    color: $accent-orange;
+  }
+}

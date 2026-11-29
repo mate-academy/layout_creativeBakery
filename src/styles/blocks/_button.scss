@@ -1,0 +1,64 @@
+.button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-height: 56px;
+  max-height: 56px;
+
+  width: 100%;
+  border: 2px solid $accent-orange;
+  border-radius: 32px;
+
+  @extend %uppercase-text;
+
+  color: $accent-orange;
+  text-align: center;
+  place-content: center;
+  text-decoration: none;
+  user-select: none;
+
+  @include transition(background-color);
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: $accent-orange;
+    mask: url(./../images/icons/Icon-cookie.svg);
+  }
+
+  &:hover {
+    background-color: $accent-orange;
+    color: $hovered-color;
+
+    &::before {
+      background-color: $hovered-color;
+    }
+  }
+
+  &:active {
+    border-color: $dark-orange;
+    background-color: $dark-orange;
+    color: $hovered-color;
+
+    &::before {
+      background-color: $hovered-color;
+    }
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    border-color: $light-orange;
+    background-color: transparent;
+    color: $light-orange;
+
+    cursor: not-allowed;
+
+    &::before {
+      background-color: $light-orange;
+    }
+  }
+}
