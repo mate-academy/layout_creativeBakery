@@ -1,0 +1,59 @@
+.nav {
+  display: flex;
+  align-items: center;
+
+  &__link {
+    position: relative;
+    text-decoration: none;
+
+    &--contact {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+
+      &:active {
+        .uppercase {
+          color: $dark-orange;
+        }
+
+        .icon--phone {
+          background-color: $dark-orange;
+        }
+      }
+    }
+
+    &::after {
+      content: '';
+
+      position: absolute;
+      bottom: -4px;
+      transform-origin: left;
+      transform: scale(0);
+
+      display: block;
+
+      width: 100%;
+      height: 1px;
+
+      background-color: $accent-orange;
+
+      transition: transform $transition-duration;
+    }
+
+    &:hover {
+      color: $accent-orange;
+
+      &::after {
+        transform: scale(1);
+      }
+    }
+
+    &:active {
+      color: $dark-orange;
+
+      &::after {
+        background-color: $dark-orange;
+      }
+    }
+  }
+}

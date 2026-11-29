@@ -1,0 +1,41 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+
+  @include on-desktop {
+    padding-block: 28px;
+  }
+
+  &__logo {
+    display: flex;
+    height: 32px;
+
+    @include hover(transform, scale(1.2));
+  }
+
+  &__nav {
+    flex-direction: row;
+
+    @include on-tablet {
+      gap: 64px;
+    }
+
+    &--mobile {
+      .nav__link {
+        display: none;
+
+        @include on-desktop {
+          display: flex;
+        }
+      }
+
+      @include on-desktop {
+        .icon--menu {
+          display: none;
+        }
+      }
+    }
+  }
+}

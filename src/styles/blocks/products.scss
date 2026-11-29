@@ -1,0 +1,41 @@
+.products {
+  &__title {
+    margin: 0;
+    margin-bottom: 24px;
+  }
+
+  &__text {
+    margin: 0;
+    margin-bottom: 56px;
+
+    @include on-tablet {
+      margin-bottom: 80px;
+    }
+  }
+
+  &__cards {
+    @include page-grid;
+
+    row-gap: 56px;
+
+    @include on-tablet {
+      row-gap: 80px;
+    }
+
+    .cards__card {
+      grid-column: span 2;
+
+      @include on-tablet {
+        grid-column: span 4;
+      }
+
+      @include on-desktop {
+        grid-column: span 3;
+
+        &--3 {
+          grid-column: 3 / span 3;
+        }
+      }
+    }
+  }
+}

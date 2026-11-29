@@ -1,0 +1,37 @@
+.page {
+  cursor: default;
+  scroll-behavior: smooth;
+
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  color: $black;
+
+  &__body {
+    margin: 0;
+    background-color: $light-pink;
+  }
+
+  &__menu {
+    pointer-events: none;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    transform: translateX(100%);
+
+    opacity: 0;
+
+    transition: all $transition-duration;
+
+    &:target {
+      pointer-events: all;
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  &:has(.page__menu:target) {
+    overflow: hidden;
+  }
+}
