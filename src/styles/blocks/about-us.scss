@@ -1,0 +1,51 @@
+.about-us {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @include on-desktop {
+    padding-bottom: 293px;
+  }
+
+  @include on-tablet {
+    gap: 144px;
+  }
+
+  &__description {
+    @include page-grid;
+
+    row-gap: 32px;
+  }
+
+  &__title,
+  &__text {
+    grid-column: span 2;
+    margin: 0;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+  }
+
+  &__stats {
+    @include page-grid;
+
+    row-gap: 48px;
+
+    @include on-tablet {
+      row-gap: 80px;
+    }
+  }
+
+  &__stat {
+    grid-column: span 2;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+
+    @include on-desktop {
+      grid-column: span 2;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+@keyframes reveal-up {
+  from {
+    transform: translateY(20%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    transform: translateX(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.reveal-up {
+  animation: reveal-up linear;
+  animation-timeline: view();
+
+  animation-range: entry 0% entry $full-entry-y;
+
+  @include on-tablet {
+    animation-range: entry 0% entry $full-entry-y-tablet;
+  }
+}
+
+.reveal-left {
+  animation: reveal-left linear;
+  animation-timeline: view();
+
+  animation-range: entry 0% entry $full-entry-x;
+
+  @include on-tablet {
+    animation-range: entry 0% entry $full-entry-x-tablet;
+  }
+}
+
+.reveal-right {
+  animation: reveal-right linear;
+  animation-timeline: view();
+
+  animation-range: entry 0% entry $full-entry-x;
+
+  @include on-tablet {
+    animation-range: entry 0% entry $full-entry-x-tablet;
+  }
+}
+
+.appear {
+  animation: appear $transition-duration ease 0.5s both;
+}

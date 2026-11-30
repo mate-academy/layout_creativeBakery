@@ -1,0 +1,138 @@
+.footer {
+  background-color: $black;
+
+  &__content {
+    @include page-grid;
+
+    row-gap: 40px;
+    box-sizing: border-box;
+    padding-block: 56px;
+
+    @include on-tablet {
+      padding-block: 88px;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    grid-column: span 2;
+    flex-direction: column;
+    gap: 40px;
+
+    // margin-bottom: 24px;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+
+    @include on-desktop {
+      grid-column: span 4;
+      gap: 61px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    max-width: max-content;
+    height: 40px;
+
+    @include hover(transform, scale(120%));
+  }
+
+  &__title {
+    grid-column: span 2;
+    max-width: max-content;
+    height: fit-content;
+    color: $white;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+  }
+
+  &__contact {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+    row-gap: 40px;
+
+    @include on-tablet {
+      grid-column: 5 / span 4;
+      row-gap: 40px;
+    }
+
+    @include on-desktop {
+      grid-column: 5 / span 4;
+      row-gap: 0;
+    }
+  }
+
+  &__contacts {
+    display: grid;
+    grid-template-columns: subgrid;
+    gap: 40px;
+
+    @include on-tablet {
+      grid-column: span 4;
+      row-gap: 40px;
+    }
+
+    @include on-desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__list {
+    display: flex;
+    grid-column: span 2;
+    flex-direction: column;
+    gap: 16px;
+
+    @include on-tablet {
+      grid-column: span 4;
+    }
+
+    @include on-desktop {
+      grid-column: span 2;
+    }
+  }
+
+  &__subtitle {
+    color: $grey;
+  }
+
+  &__link {
+    max-width: max-content;
+    color: $white;
+    text-decoration: none;
+
+    @include hover(transform, scale(120%));
+  }
+
+  &__icons {
+    display: flex;
+    grid-column: span 2;
+    gap: 32px;
+    justify-content: start;
+
+    @include on-tablet {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  &__icon {
+    &:hover,
+    &:active {
+      background-color: $white;
+    }
+  }
+
+  &__copyright {
+    grid-column: span 2;
+    color: $grey;
+
+    @include on-tablet {
+      grid-column: 5 / span 4;
+    }
+  }
+}

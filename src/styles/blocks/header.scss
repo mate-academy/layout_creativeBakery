@@ -1,0 +1,126 @@
+.header {
+  background-image: url('../images/Cookie.png');
+  background-repeat: no-repeat;
+  background-position: center 75%;
+  background-size: 288px 290px;
+
+  @include on-tablet {
+    background-position: center top 35%;
+    background-size: 326px 328px;
+  }
+
+  @include on-desktop {
+    background-position: 50% 50%;
+    background-size: 544px 546px;
+  }
+
+  @include on-xl {
+    background-position: 50% 50%;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__bottom {
+    @include page-grid;
+
+    padding-top: 32px;
+    padding-bottom: 40px;
+
+    @include on-tablet {
+      padding-top: 80px;
+      padding-bottom: 228px;
+    }
+
+    @include on-desktop {
+      padding-top: 135px;
+      padding-bottom: 160px;
+    }
+
+    @include on-xl {
+      padding-top: 144px;
+    }
+  }
+
+  &__text {
+    grid-column: span 2;
+    margin: 0;
+    text-align: center;
+
+    @include on-tablet {
+      grid-column: 1 / span 4;
+      text-align: left;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / span 2;
+    }
+  }
+
+  &__title {
+    grid-column: span 2;
+    margin: 0;
+    margin-top: 32px;
+    text-align: center;
+
+    @include on-tablet {
+      grid-column: 1 / -1;
+      margin-top: 146px;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+
+    @include on-xl {
+      margin-top: 40px;
+    }
+  }
+
+  &__button {
+    grid-column: span 2;
+    margin-top: 290px;
+
+    @include on-tablet {
+      grid-column: 3 / span 4;
+      margin-top: 210px;
+    }
+
+    @include on-desktop {
+      grid-column: 1 / span 2;
+      margin-top: 64px;
+    }
+
+    transition: all $transition-duration;
+
+    &:hover {
+      background-color: $accent-orange;
+
+      .button__text {
+        color: $white;
+      }
+
+      .button__icon {
+        transform: rotate(360deg);
+        background-color: $white;
+      }
+    }
+
+    &:active {
+      border-color: $dark-orange;
+      background-color: $dark-orange;
+
+      .button__text {
+        color: $white;
+      }
+
+      .button__icon {
+        transform: scale(1.2);
+        background-image: url('../images/icons/Icon-cookie--white.png');
+      }
+    }
+  }
+}
