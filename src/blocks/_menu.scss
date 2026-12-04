@@ -1,0 +1,94 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  transform: translateY(-100%);
+
+  overflow: auto;
+
+  padding-top: 20px;
+
+  background-color: inherit;
+
+  transition: transform $duration;
+
+  &:target {
+    transform: translateY(0);
+  }
+
+  &__logo {
+    @extend %top-logo;
+
+    &-icon {
+      display: block;
+    }
+  }
+
+  &__close {
+    @extend %top-right;
+
+    margin-right: 4px;
+
+    @include on-tablet {
+      margin-right: -20px;
+    }
+
+    &-icon {
+      display: block;
+    }
+  }
+
+  &__nav {
+    @extend %grid-full;
+
+    margin: 152px 0 24px;
+  }
+
+  &__list {
+    @extend %list-reset;
+
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+  }
+
+  &__link {
+    @extend %text-body;
+
+    position: relative;
+    color: $c-dark;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      transform: scaleX(0);
+
+      width: 100%;
+      height: 1px;
+
+      background-color: currentColor;
+
+      transition: transform $duration;
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &__button {
+    @extend %grid-full;
+    @extend %icon-text;
+    @extend %text-label-medium;
+
+    justify-self: center;
+    color: $c-accent;
+    text-decoration: none;
+
+    @include hover;
+  }
+}

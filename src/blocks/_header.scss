@@ -1,0 +1,226 @@
+.header {
+  padding-top: 20px;
+
+  @include on-desktop {
+    padding-top: 32px;
+  }
+
+  &__logo {
+    @extend %top-logo;
+
+    @include on-desktop {
+      grid-column: $col-start;
+      margin-left: -4px;
+    }
+
+    @include on-large-desktop {
+      margin-left: -86px;
+    }
+
+    &-img {
+     display: block;
+    }
+  }
+
+  &__burger {
+    @extend %top-right;
+
+    @include on-tablet {
+      margin-right: -24px;
+    }
+
+    @include on-desktop {
+      display: none;
+    }
+
+    &-icon {
+     display: block;
+    }
+  }
+
+  &__text {
+    @extend %grid-full;
+    @extend %text-body;
+
+    margin: 52px 0 32px;
+    text-align: center;
+
+    @include on-tablet {
+      grid-column: $col-left;
+      margin: 100px 0 16px;
+      text-align: start;
+    }
+
+    @include on-desktop {
+      grid-column: $col-start;
+      grid-row: $row-second;
+      align-self: end;
+      margin: 167px 0 8px;
+    }
+
+    @include on-large-desktop {
+      margin: 176px 0 40px;
+    }
+  }
+
+  &__title {
+    @extend %grid-full;
+    @extend %heading;
+
+    margin: 0;
+    font-size: 64px;
+    text-align: center;
+
+    @include on-tablet {
+      z-index: 1;
+      grid-row: $row-third;
+      align-self: center;
+      font-size: 80px ;
+    }
+
+    @include on-desktop {
+      font-size: 136px;
+      white-space: nowrap;
+    }
+
+    @include on-large-desktop {
+      font-size: 144px;
+    }
+  }
+
+  &__image {
+    @extend %grid-full;
+
+    justify-self: center;
+    width: 100%;
+    max-width: 290px;
+    height: auto;
+
+    @include on-tablet {
+      grid-column: $col-center;
+      grid-row: $row-third;
+      place-self: center;
+
+      width: 100%;
+      max-width: 328px;
+    }
+
+    @include on-desktop {
+      grid-row: 2 / 6;
+      max-width: 544px;
+      margin-top: 32px;
+    }
+
+    @include on-large-desktop {
+      max-width: 584px;
+    }
+  }
+
+  &__button {
+    @extend %grid-full;
+    @extend %icon-text;
+    @extend %text-label-medium;
+
+    justify-content: center;
+
+    padding: 20px 71px;
+    border-radius: 32px;
+
+    color: $c-accent;
+    text-decoration: none;
+
+    box-shadow: inset 0 0 0 2px $c-accent;
+
+    transition: background-color $duration, color $duration, box-shadow $duration;
+
+    @include on-tablet {
+      grid-column: $col-center;
+      grid-row: 4;
+      margin-top: 80px;
+    }
+
+    @include on-desktop {
+      grid-column: $col-start;
+      align-self: start;
+      margin-top: 64px;
+      padding-inline: 0;
+    }
+
+    &:hover {
+      color: $c-white;
+      background-color: $c-accent;
+    }
+
+    &:focus-visible,
+    &:active {
+      color: $c-white;
+      background-color: $c-accent-dark;
+      outline: none;
+      box-shadow: inset 0 0 0 2px $c-accent-dark;
+    }
+
+    &-icon {
+      transition: filter $duration;
+    }
+
+    &:hover &-icon,
+    &:focus-visible &-icon,
+    &:active &-icon {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-desktop {
+      display: block;
+      grid-column: 3 / -1;
+      grid-row: $row-first;
+      place-self: center end;
+
+      margin-right: -10px;
+    }
+
+    @include on-large-desktop {
+      margin-right: -86px;
+    }
+  }
+
+  &__list {
+    @extend %list-reset;
+
+    display: grid;
+    grid-auto-flow: column;
+    column-gap: 64px;
+    align-items: center;
+  }
+
+  &__link {
+    @extend %text-body;
+
+    display: inline-block;
+    color: $c-dark;
+    text-decoration: none;
+
+    @include hover;
+
+    &--contact {
+      @extend %text-label;
+
+      display: grid;
+      grid-auto-flow: column;
+      column-gap: 4px;
+      align-items: center;
+
+      color: $c-accent;
+      text-decoration: none;
+
+      @include hover;
+    }
+
+    &-icon {
+      display: block;
+    }
+  }
+}
