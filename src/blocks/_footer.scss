@@ -1,0 +1,153 @@
+.footer {
+  padding: 61px 0 56px;
+  background-color: $c-dark;
+
+  @include on-tablet {
+    padding: 88px 0;
+  }
+
+  &__logo {
+    grid-column: $col-first;
+
+    @include on-tablet {
+      grid-column: $col-left;
+      justify-self: start;
+    }
+
+    @include hover;
+
+    &-img {
+      display: block;
+    }
+  }
+
+  &__nav {
+    @extend %grid-full;
+
+    @include on-tablet {
+      grid-column: $col-left;
+      grid-row: $row-second;
+    }
+  }
+
+  &__label {
+    @extend %text-label-medium;
+
+    margin: 40px 0 16px;
+    color: $c-secondary;
+  }
+
+  &__list {
+    @extend %list-reset;
+
+    display: grid;
+    row-gap: 16px;
+    justify-items: start;
+  }
+
+  &__link {
+    @extend %text-body;
+
+    display: inline-block;
+    color: $c-white;
+    text-decoration: none;
+
+    @include hover {
+      color: $c-accent;
+    }
+
+    &--email {
+      @include on-desktop {
+        grid-column: $col-second;
+        grid-row: $row-second;
+        place-self: start;
+      }
+    }
+  }
+
+  &__contact {
+    @extend %grid-full;
+
+    @include on-tablet {
+      grid-column: $col-right;
+      grid-row: $row-second;
+    }
+
+    @include on-desktop {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 24px;
+      align-content: start;
+    }
+  }
+
+  &__title {
+    @extend %grid-full;
+    @extend %section-title;
+
+    margin: 64px 0 0;
+    color: $c-white;
+
+    @include on-tablet {
+      grid-column: $col-right;
+      grid-row: $row-first;
+      margin: 0;
+    }
+  }
+
+  &__social {
+    @extend %grid-full;
+
+    display: grid;
+    grid-template-columns: repeat(3, 24px);
+    column-gap: 34px;
+
+    @include on-tablet {
+      grid-column: $col-left;
+      grid-row: $row-third;
+      margin-top: 48px;
+    }
+  }
+
+  &__icon {
+    display: block;
+    transition: filter $duration;
+
+    .footer__icon-link:hover & {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &__icon-link {
+    display: grid;
+    place-items: center;
+    margin: 40px 0;
+
+    @include on-tablet {
+      margin: 0;
+    }
+
+    @include hover;
+  }
+
+  &__copyright {
+    @extend %grid-full;
+
+    margin: 0;
+    color: $c-secondary;
+
+    @include on-tablet {
+      grid-column: $col-right;
+      grid-row: $row-third;
+      align-self: center;
+      margin-top: 48px;
+    }
+  }
+
+  &__email {
+    @include on-desktop {
+      grid-column: $col-second;
+      grid-row: $row-first;
+    }
+  }
+}

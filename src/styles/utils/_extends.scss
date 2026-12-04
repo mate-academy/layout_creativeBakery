@@ -1,4 +1,82 @@
 %h1 {
-  font-family: Roboto, sans-serif;
+  font-family: $font-inter;
   font-weight: 400;
+}
+
+%grid-full {
+  grid-column: 1 / -1;
+}
+
+%list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+%text-body {
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: -1%;
+}
+
+%text-label {
+  font-size: 16px;
+  line-height: 100%;
+  text-transform: uppercase;
+  letter-spacing: 2%;
+}
+
+%text-label-medium {
+  @extend %text-label;
+
+  font-weight: 500;
+}
+
+%heading {
+  line-height: 85%;
+  text-transform: uppercase;
+  letter-spacing: -5%;
+}
+
+%section-title {
+  @extend %heading;
+
+  font-size: 48px;
+
+  @include on-tablet {
+    font-size: 56px;
+  }
+
+  @include on-desktop {
+    font-size: 72px;
+  }
+}
+
+%icon-text {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  align-items: center;
+}
+
+%top-logo {
+  grid-column: $col-first;
+  justify-self: start;
+
+  @include on-tablet {
+    margin-left: -24px;
+  }
+
+  @include hover;
+}
+
+%top-right {
+  grid-column: $col-second;
+  place-self: center end;
+
+  @include on-tablet {
+    grid-column: $col-last;
+  }
+
+  @include hover;
 }

@@ -1,6 +1,26 @@
-@mixin hover($_property, $_toValue) {
-  transition: #{$_property} 0.3s;
+@mixin hover($scale: 1.1, $time: $duration) {
+  transition: transform $time, color $time;
+
   &:hover {
-    #{$_property}: $_toValue;
+    transform: scale($scale);
+    @content;
+  }
+}
+
+@mixin on-tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin on-large-desktop {
+  @media (min-width: 1440px) {
+    @content;
   }
 }

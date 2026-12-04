@@ -1,0 +1,107 @@
+.about {
+  margin: 0 0 72px;
+
+  @include on-tablet {
+    margin: 0;
+    padding-bottom: 152px;
+
+    background-image: url('/src/images/about/Crumbs.svg');
+    background-repeat: no-repeat;
+    background-position: center top 50px;
+    background-size: 523px auto;
+  }
+
+  @include on-desktop {
+    padding-bottom: 349px;
+    background-position: calc(50% + 84px) 0;
+    background-size: 690px 673px;
+  }
+
+  @include on-large-desktop {
+    background-position: calc(50% + 2px) -3px;
+    background-size: 718px 677px;
+  }
+
+  &__title {
+    @extend %grid-full;
+    @extend %section-title;
+
+    margin: 0;
+
+    @include on-tablet {
+      grid-column: $col-left;
+    }
+  }
+
+  &__text {
+    @extend %grid-full;
+    @extend %text-body;
+
+    margin: 32px 0 64px;
+
+    @include on-tablet {
+      grid-column: $col-right;
+      margin: 0 0 72px;
+    }
+
+    @include on-desktop {
+      margin-bottom: 152px;
+    }
+  }
+
+  &__list {
+    @extend %grid-full;
+
+    margin: 0 -16px;
+    padding: 0 16px;
+
+    list-style: none;
+
+    background-image: url('/src/images/about/Crumbs.svg');
+    background-repeat: no-repeat;
+    background-position: center 42%;
+    background-size: min(100%, 523px) auto;
+
+    @include on-tablet {
+      display: grid;
+      grid-template-columns: subgrid;
+      row-gap: 80px;
+
+      margin: 0;
+      padding: 0;
+
+      background-image: none;
+    }
+  }
+
+  &__item {
+    margin-bottom: 48px;
+
+    &:last-child {
+      margin: 0;
+    }
+
+    @include on-tablet {
+      grid-column: $col-half;
+      margin: 0;
+    }
+
+    @include on-desktop {
+      grid-column: span 2;
+    }
+  }
+
+  &__number {
+    @extend %heading;
+
+    margin: 0;
+    font-size: 96px;
+  }
+
+  &__label {
+    @extend %text-body;
+
+    margin: 8px 0 0;
+    color: $c-secondary;
+  }
+}
