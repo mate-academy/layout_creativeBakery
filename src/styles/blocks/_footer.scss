@@ -1,0 +1,137 @@
+.footer {
+  color: $c-white;
+  background-color: $c-black;
+
+  &__container {
+    display: grid;
+    gap: 32px 24px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(8, 1fr);
+      row-gap: 40px;
+      padding-top: 89px;
+      padding-bottom: 90px;
+    }
+  }
+
+  &__logo {
+    cursor: pointer;
+    display: block;
+    width: fit-content;
+
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__logo-image {
+    width: 120px;
+    height: auto;
+
+    @include tablet {
+      width: 168px;
+    }
+  }
+
+  &__title {
+    @extend %h2;
+
+    @include tablet {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    @include desktop {
+      grid-column: 5 / span 4;
+    }
+  }
+
+  &__heading {
+    margin: 0 0 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: $c-grey;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  &__menu {
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__phones {
+    @include desktop {
+      grid-column: 5 / span 2;
+    }
+  }
+
+  &__email {
+    @include desktop {
+      grid-column: 7 / span 2;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__link {
+    cursor: pointer;
+    transition: color $transition;
+
+    &:hover {
+      color: $c-orange;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 32px;
+
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__copyright {
+    color: $c-grey;
+
+    @include desktop {
+      grid-column: 5 / span 4;
+    }
+  }
+}
+
+.social {
+  @include icon(facebook);
+
+  cursor: pointer;
+  color: $c-orange;
+  transition: color $transition;
+
+  &:hover,
+  &:focus-visible {
+    color: $c-white;
+  }
+
+  &--instagram {
+    @include icon(instagram);
+  }
+
+  &--twitter {
+    @include icon(twitter);
+  }
+}

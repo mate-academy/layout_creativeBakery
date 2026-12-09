@@ -1,0 +1,111 @@
+.about {
+  padding: 64px 0 48px;
+
+  @include tablet {
+    padding: 96px 0 56px;
+  }
+
+  @include desktop {
+    padding: 178px 0 56px;
+  }
+
+  &__container {
+    position: relative;
+    display: grid;
+    gap: 32px 24px;
+    align-content: start;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      min-height: 560px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(8, 1fr);
+      min-height: 673px;
+    }
+  }
+
+  &__title {
+    @extend %h2;
+
+    position: relative;
+
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__text {
+    position: relative;
+
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__stats {
+    position: relative;
+    display: grid;
+    gap: 32px 24px;
+    margin-top: 32px;
+
+    @include tablet {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(8, 1fr);
+      margin-top: 118px;
+    }
+  }
+
+  &__crumbs {
+    pointer-events: none;
+
+    position: absolute;
+    top: 0;
+    right: 16px;
+
+    width: 280px;
+    height: auto;
+
+    mix-blend-mode: multiply;
+
+    @include tablet {
+      right: 36px;
+      width: 480px;
+    }
+
+    @include desktop {
+      right: auto;
+      left: 286px;
+      width: 718px;
+    }
+  }
+}
+
+.stats {
+  &__item {
+    @include desktop {
+      grid-column: span 2;
+    }
+  }
+
+  &__value {
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+
+    @include tablet {
+      font-size: 96px;
+    }
+  }
+
+  &__label {
+    margin-top: 8px;
+    color: $c-grey;
+  }
+}

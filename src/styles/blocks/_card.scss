@@ -1,0 +1,59 @@
+.card {
+  &__photo {
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    transition: transform $transition;
+  }
+
+  &__photo:hover &__image {
+    transform: scale(1.1);
+  }
+
+  &__category {
+    margin-top: 12px;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: $c-grey;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  &__text {
+    margin-top: 4px;
+  }
+
+  &__order {
+    @include uppercase;
+
+    cursor: pointer;
+
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+
+    margin-top: 16px;
+
+    font-size: 14px;
+    color: $c-orange;
+
+    transition: color $transition;
+
+    &::before {
+      content: '';
+
+      @include icon(arrow, 16px);
+    }
+
+    &:hover {
+      color: $c-dark-orange;
+    }
+  }
+}

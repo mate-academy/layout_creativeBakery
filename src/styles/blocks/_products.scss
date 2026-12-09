@@ -1,0 +1,57 @@
+.products {
+  padding-top: 64px;
+
+  @include tablet {
+    padding-top: 96px;
+  }
+
+  @include desktop {
+    padding-top: 178px;
+  }
+
+  &__title {
+    @extend %h2;
+  }
+
+  &__text {
+    margin-top: 24px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 48px 24px;
+    margin-top: 48px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(8, 1fr);
+      row-gap: 96px;
+      margin-top: 80px;
+    }
+  }
+
+  &__card {
+    @include desktop {
+      grid-column: span 3;
+
+      &:nth-child(3) {
+        grid-column: 3 / span 3;
+      }
+
+      &:nth-child(4) {
+        grid-column: 6 / span 3;
+      }
+
+      &:nth-child(5) {
+        grid-column: 1 / span 3;
+      }
+
+      &:nth-child(6) {
+        grid-column: 4 / span 3;
+      }
+    }
+  }
+}
