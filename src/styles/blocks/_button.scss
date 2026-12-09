@@ -1,0 +1,47 @@
+.button {
+  @include uppercase;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  min-width: 240px;
+  height: 56px;
+  padding: 0 32px;
+  border: 2px solid $c-orange;
+  border-radius: 28px;
+
+  color: $c-orange;
+
+  transition:
+    background-color $transition,
+    border-color $transition,
+    color $transition;
+
+  &::before {
+    content: '';
+
+    @include icon(cookie);
+  }
+
+  &:hover {
+    color: $c-white;
+    background-color: $c-orange;
+  }
+
+  &:focus-visible,
+  &:active {
+    border-color: $c-dark-orange;
+    color: $c-white;
+    background-color: $c-dark-orange;
+    outline: none;
+  }
+
+  @include tablet {
+    min-width: 280px;
+  }
+}
