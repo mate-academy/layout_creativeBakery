@@ -1,0 +1,70 @@
+.hero {
+  overflow: hidden;
+
+  &__container {
+    position: relative;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 48px 16px 64px;
+
+    @include tablet {
+      padding: 64px 36px 96px;
+    }
+
+    @include desktop {
+      padding: 143px 36px 112px;
+    }
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    max-width: 290px;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    @extend %h1;
+
+    position: relative;
+    z-index: 1;
+    margin-bottom: 64px;
+
+    @include tablet {
+      font-size: min(80px, 10.4vw);
+    }
+
+    @include desktop {
+      font-size: min(144px, 10vw);
+    }
+  }
+
+  &__button {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__cookie {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 320px;
+    height: auto;
+
+    @include tablet {
+      top: 0;
+      width: 520px;
+    }
+
+    @include desktop {
+      top: -2px;
+      width: 584px;
+    }
+  }
+}

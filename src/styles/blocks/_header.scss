@@ -1,0 +1,47 @@
+.header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  height: 72px;
+  padding: 0 16px;
+
+  @include tablet {
+    height: 90px;
+    padding: 0 36px;
+  }
+
+  &__logo {
+    cursor: pointer;
+    display: block;
+  }
+
+  &__logo-image {
+    width: 120px;
+    height: auto;
+
+    @include tablet {
+      width: 168px;
+    }
+  }
+
+  &__burger {
+    @include icon(menu);
+
+    cursor: pointer;
+    color: $c-orange;
+    transition: color $transition;
+
+    &:hover {
+      color: $c-dark-orange;
+    }
+
+    @include desktop {
+      display: none;
+    }
+  }
+}
