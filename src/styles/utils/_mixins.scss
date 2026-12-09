@@ -1,6 +1,30 @@
-@mixin hover($_property, $_toValue) {
-  transition: #{$_property} 0.3s;
-  &:hover {
-    #{$_property}: $_toValue;
+@mixin tablet {
+  @media (min-width: $tablet) {
+    @content;
   }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin icon($_file, $_size: 24px) {
+  display: block;
+
+  width: $_size;
+  height: $_size;
+
+  background-color: currentcolor;
+
+  mask: url('../images/icons/#{$_file}.svg') center / contain no-repeat;
+}
+
+@mixin uppercase {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
