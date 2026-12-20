@@ -1,0 +1,80 @@
+.menu {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+
+  overflow-y: auto;
+  display: none;
+
+  background-color: #eef8ff;
+
+  @include on-tablet {
+    &:target {
+      display: block;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  &__logo {
+    display: block;
+    width: 128px;
+  }
+
+  &__close-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+    padding: 132px 16px 40px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__link {
+    font-size: 16px;
+    line-height: 150%;
+    color: #1c1a26;
+    text-decoration: none;
+
+    @include hover(color, #f9512e);
+  }
+
+  &__phone-link {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    font-weight: 500;
+    color: #f9512e;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  &__phone {
+    width: 24px;
+    height: 24px;
+  }
+}
