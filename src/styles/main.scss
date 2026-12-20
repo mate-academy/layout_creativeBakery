@@ -1,7 +1,31 @@
+@import 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+
 @import 'utils';
 @import 'fonts';
 @import 'typography';
+@import 'header';
+@import 'products';
+@import 'about';
+@import 'footer';
+@import 'menu';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: $c-gray;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: #1c1a26;
+  background-color: #eef8ff;
+}
+
+body:has(.menu:target) {
+  @include on-tablet {
+    overflow: hidden;
+  }
 }
