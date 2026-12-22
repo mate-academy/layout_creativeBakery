@@ -1,0 +1,93 @@
+@use 'utils' as *;
+
+.button {
+  cursor: pointer;
+
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid $c-accent-orange;
+  border-radius: 32px;
+
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: $c-accent-orange;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  background-color: transparent;
+
+  transition:
+    color $transition-duration ease,
+    background-color $transition-duration ease,
+    border-color $transition-duration ease;
+
+  &:hover {
+    border-color: $c-accent-orange;
+    color: $c-white;
+    background-color: $c-accent-orange;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $c-accent-orange;
+    outline-offset: 4px;
+  }
+
+  &--with-cookie::before {
+    content: '';
+
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    background: url('/src/images/icons/Icon-cookie.svg') center / contain
+      no-repeat;
+    filter: brightness(0) saturate(100%) invert(44%) sepia(91%) saturate(3225%)
+      hue-rotate(340deg) brightness(100%) contrast(101%);
+  }
+
+  @include on-tablet {
+    min-width: 240px;
+  }
+
+  @include on-desktop {
+    min-width: 200px;
+  }
+}
+
+.theme-toggle {
+  cursor: pointer;
+
+  padding: 8px 12px;
+  border: 1px solid $c-accent-orange;
+  border-radius: 24px;
+
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: $c-accent-orange;
+  white-space: nowrap;
+
+  background: transparent;
+
+  transition:
+    color $transition-duration ease,
+    background-color $transition-duration ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $c-white;
+    background-color: $c-accent-orange;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $c-accent-orange;
+    outline-offset: 4px;
+  }
+}

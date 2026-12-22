@@ -1,7 +1,40 @@
-@import 'utils';
-@import 'fonts';
-@import 'typography';
+@use 'utils' as *;
+@use 'typography';
+@use 'header';
+@use 'menu';
+@use 'hero';
+@use 'products';
+@use 'button';
+@use 'about';
+@use 'footer';
 
+:root {
+  --page-background: #{$c-light-pink};
+  --theme-emphasis-text: #{$c-accent-orange};
+  --theme-muted-text: #{$c-gray};
+}
+
+:root[data-theme='blue'] {
+  --page-background: #{$c-light-blue};
+  --theme-emphasis-text: #{$c-black};
+  --theme-muted-text: #{$c-black};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
-  background: $c-gray;
+  overflow-x: clip;
+  margin: 0;
+  background-color: var(--page-background);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
