@@ -84,21 +84,21 @@
 
     position: absolute;
     z-index: 0;
-    right: -12%;
-    bottom: -12%;
+    right: 10%;
+    bottom: 22%;
 
     width: 90%;
 
     @include on-tablet {
-      right: -8%;
-      bottom: -30%;
+      right: 20%;
+      bottom: 0;
       width: min(75%, 560px);
     }
 
     @include on-desktop {
-      right: -4%;
-      bottom: -55%;
-      width: min(65%, 720px);
+      right: 18%;
+      bottom: -2%;
+      width: min(42%, 480px);
     }
   }
 
@@ -111,6 +111,33 @@
   @include on-desktop {
     &__inner {
       padding: 112px 128px 144px;
+    }
+  }
+
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    &__stats {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    &__stat-value {
+      font-size: 48px;
+    }
+
+    &__crumbs {
+      bottom: -18%;
+    }
+  }
+
+  @media (min-width: 1201px) {
+    &__inner {
+      padding-bottom: 256px;
+    }
+
+    &__crumbs {
+      right: 26%;
+      width: min(50%, 600px);
     }
   }
 }
