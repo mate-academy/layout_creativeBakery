@@ -1,0 +1,134 @@
+@use 'utils' as *;
+
+.products {
+  width: 100%;
+  background-color: var(--page-background);
+
+  &__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 64px 16px 72px;
+
+    @include on-tablet {
+      padding: 88px 44px 96px;
+    }
+
+    @include on-desktop {
+      padding: 112px 128px 128px;
+    }
+  }
+
+  &__title {
+    max-width: 140px;
+    margin: 0 0 12px;
+    color: var(--theme-emphasis-text);
+
+    @include on-tablet {
+      max-width: none;
+    }
+  }
+
+  &__subtitle {
+    margin: 0 0 32px;
+    color: $c-black;
+
+    @include on-tablet {
+      max-width: none;
+      margin-bottom: 40px;
+      white-space: nowrap;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 24px;
+    }
+
+    @include on-desktop {
+      gap: 64px 24px;
+
+      .product-card:nth-child(4n + 3),
+      .product-card:nth-child(4n + 4) {
+        width: 88%;
+        margin-left: 12%;
+      }
+    }
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__image {
+    cursor: pointer;
+
+    display: block;
+
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    border-radius: 4px;
+
+    object-fit: cover;
+
+    transition: transform $transition-duration ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  &__category {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--theme-emphasis-text);
+    text-transform: uppercase;
+  }
+
+  &__description {
+    margin: 0;
+    color: $c-black;
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    align-self: flex-start;
+
+    margin-top: auto;
+
+    font-weight: 500;
+    color: $c-accent-orange;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &::before {
+      content: '';
+
+      display: inline-block;
+
+      width: 16px;
+      height: 16px;
+
+      background: url('/src/images/icons/Icon-arrow.svg') center / contain
+        no-repeat;
+
+      transition: transform $transition-duration ease;
+    }
+
+    &:hover {
+      color: $c-dark-orange;
+
+      &::before {
+        transform: translateX(4px);
+      }
+    }
+  }
+}

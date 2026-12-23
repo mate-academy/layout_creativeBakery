@@ -1,0 +1,143 @@
+@use 'utils' as *;
+
+.about-us {
+  overflow: hidden;
+  background-color: var(--page-background);
+
+  &__inner {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 64px 16px 88px;
+  }
+
+  &__intro {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 24px;
+
+    @include on-tablet {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @include on-desktop {
+      gap: 80px;
+    }
+  }
+
+  &__title {
+    color: var(--theme-emphasis-text);
+  }
+
+  &__description {
+    max-width: 520px;
+  }
+
+  &__stats {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    gap: 64px;
+
+    margin-top: 48px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 24px;
+      margin-top: 64px;
+    }
+
+    @include on-desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+  }
+
+  &__stat-value {
+    margin: 0;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--theme-emphasis-text);
+
+    @include on-tablet {
+      font-size: 40px;
+    }
+
+    @include on-desktop {
+      font-size: 48px;
+    }
+  }
+
+  &__stat-label {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--theme-muted-text);
+  }
+
+  &__crumbs {
+    pointer-events: none;
+
+    position: absolute;
+    z-index: 0;
+    right: 10%;
+    bottom: 22%;
+
+    width: 90%;
+
+    @include on-tablet {
+      right: 20%;
+      bottom: 0;
+      width: min(75%, 560px);
+    }
+
+    @include on-desktop {
+      right: 18%;
+      bottom: -2%;
+      width: min(42%, 480px);
+    }
+  }
+
+  @include on-tablet {
+    &__inner {
+      padding: 88px 44px 112px;
+    }
+  }
+
+  @include on-desktop {
+    &__inner {
+      padding: 112px 128px 144px;
+    }
+  }
+
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    &__stats {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    &__stat-value {
+      font-size: 48px;
+    }
+
+    &__crumbs {
+      bottom: -18%;
+    }
+  }
+
+  @media (min-width: 1201px) {
+    &__inner {
+      padding-bottom: 256px;
+    }
+
+    &__crumbs {
+      right: 26%;
+      width: min(50%, 600px);
+    }
+  }
+}

@@ -1,0 +1,130 @@
+@use 'utils' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--page-background);
+
+  &__inner {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+
+    min-height: 510px;
+    padding: 28px 16px 48px;
+
+    text-align: center;
+
+    @include on-tablet {
+      min-height: 744px;
+      padding: 68px 44px 96px;
+    }
+
+    @include on-desktop {
+      display: flex;
+      align-items: flex-start;
+
+      max-width: 1440px;
+      min-height: 720px;
+      margin: 0 auto;
+      padding: 72px 128px 120px;
+
+      text-align: left;
+    }
+  }
+
+  &__subtitle {
+    max-width: 280px;
+    margin: 0;
+    color: $c-black;
+
+    @include on-tablet {
+      align-self: flex-start;
+      max-width: 340px;
+      text-align: left;
+    }
+
+    @include on-desktop {
+      max-width: 300px;
+    }
+  }
+
+  &__title {
+    position: relative;
+    z-index: 4;
+
+    width: 100%;
+
+    font-family: Inter, sans-serif;
+    line-height: 0.85;
+    color: var(--theme-emphasis-text);
+    text-align: center;
+    text-transform: uppercase;
+
+    span {
+      display: block;
+    }
+
+    @include on-tablet {
+      margin-top: 144px;
+      white-space: nowrap;
+
+      span {
+        display: inline;
+      }
+    }
+
+    @include on-desktop {
+      width: auto;
+      margin-top: 96px;
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    max-width: 328px;
+
+    @include on-tablet {
+      width: auto;
+      margin-top: 200px;
+    }
+
+    @include on-desktop {
+      margin-top: 32px;
+    }
+  }
+
+  &__cookie {
+    pointer-events: none;
+
+    position: relative;
+    z-index: 1;
+
+    width: 180px;
+    margin: 0 auto;
+
+    @include on-tablet {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      width: 256px;
+      margin: 0;
+    }
+
+    @include on-desktop {
+      top: 48%;
+      left: 58%;
+      transform: translate(-50%, -50%);
+      width: 440px;
+    }
+  }
+}

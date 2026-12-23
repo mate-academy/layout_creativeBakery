@@ -1,0 +1,84 @@
+@use 'utils' as *;
+
+.header {
+  width: 100%;
+  background-color: var(--page-background);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+
+    @include on-tablet {
+      padding: 20px 44px;
+    }
+
+    @include on-desktop {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 128px;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-desktop {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    font-size: 14px;
+    color: $c-black;
+    text-decoration: none;
+    transition: color $transition-duration ease;
+
+    &:hover {
+      color: $c-accent-orange;
+    }
+  }
+
+  &__link--contact {
+    color: $c-accent-orange;
+    text-transform: uppercase;
+
+    &::before {
+      content: '';
+
+      display: inline-block;
+
+      width: 12px;
+      height: 12px;
+      margin-right: 8px;
+
+      background: url('/src/images/icons/Icon-phone.svg') center / contain
+        no-repeat;
+    }
+  }
+
+  &__menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__menu-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
